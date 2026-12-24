@@ -29,7 +29,7 @@ Solo project. I defined the workflow, the rules and the limits, and I make every
 ## From video to finished clip
 
 ```mermaid
-flowchart LR
+flowchart TD
   A[Campaign brief] --> B[Read with Gemini<br/>quotes checked]
   B --> C[Ranked list]
   C --> D[Permitted video]
