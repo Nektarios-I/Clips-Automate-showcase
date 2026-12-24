@@ -1,88 +1,55 @@
+<div align="center">
+
 # Clips-Automate
 
-A local tool that takes a long video I have permission to use, helps turn it into short vertical clips, and checks each one against the campaign's rules before I post it by hand.
+**Turns long videos I have permission to use into short vertical clips, and checks every campaign rule before I post.**
 
-![Review screen with a clip and its rules](images/review-desktop.png)
+<img alt="Python: 3.12" src="https://img.shields.io/badge/Python-3.12-3776AB?style=flat-square&logo=python&logoColor=white">
+<img alt="Streamlit: app" src="https://img.shields.io/badge/Streamlit-app-FF4B4B?style=flat-square&logo=streamlit&logoColor=white">
+<img alt="Gemini: brief reading" src="https://img.shields.io/badge/Gemini-brief%20reading-8E75B2?style=flat-square&logo=googlegemini&logoColor=white">
+<img alt="tests: 292 passing" src="https://img.shields.io/badge/tests-292%20passing-1a7f37?style=flat-square">
+<img alt="source: private" src="https://img.shields.io/badge/source-private-59636e?style=flat-square">
 
-*The real app with demo data. The campaign is invented, and the video is a placeholder generated for the demo, not a clip made by the tool.*
+[How it works](#how-it-works) · [Measured run](#measured-run) · [Engineering](#engineering)
 
-## The problem
+</div>
 
-Making short clips for a campaign is mostly admin: reading long briefs, tracking rules and deadlines, checking usage rights, and working out whether it was worth the time. Missing one rule can mean a rejected clip.
+![Campaigns ranked by value per hour](images/today-desktop.png)
 
-## My role
+<sub>The real app with invented campaigns.</sub>
 
-Solo project. I defined the workflow, the rules and the limits, and I make every publishing decision. Most of the code was written with AI coding agents working under my direction.
+Cutting a clip is quick. Reading long briefs, tracking rules and checking usage rights is not, and one missed rule means a rejected clip. This tool handles that part.
 
-**What is not mine:** the video cutting and captioning is done by [OpenShorts](https://github.com/mutonby/openshorts), an open-source engine under the MIT licence. My project is everything around it: campaign ranking, brief reading, permission checks, review, rule checks, post kits, reminders and reporting.
+## How it works
 
-## Main features
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="images/architecture-dark.svg">
+  <img alt="A brief is read with Gemini, ranked, and matched with permitted video. OpenShorts cuts the clips, a person reviews them, rules are checked and the clip is posted by hand." src="images/architecture-light.svg" width="100%">
+</picture>
 
-- Reads a campaign brief with Gemini and shows the exact words behind each field
-- Ranks campaigns by estimated value per hour of work
-- Refuses footage without a recorded reason why it may be used
-- Human review: approve, reject, trim or change the opening text
-- Checks captions, length and disclosure against the campaign's rules
-- Daily and monthly spending limits for AI calls
-- Never logs in to a platform and never posts by itself
+Cutting and captioning is done by [OpenShorts](https://github.com/mutonby/openshorts), an open-source engine (MIT). Everything around it is this project.
 
-## From video to finished clip
+![Review screen with a placeholder clip](images/review-desktop.png)
 
-```mermaid
-flowchart TD
-  A[Campaign brief] --> B[Read with Gemini<br/>quotes checked]
-  B --> C[Ranked list]
-  C --> D[Permitted video]
-  D --> E[OpenShorts engine<br/>third party]
-  E --> F[My review]
-  F --> G[Rule checks]
-  G --> H[Post kit]
-  H --> I[I post by hand]
-  I --> J[Reminder and results]
-```
+## Measured run
 
-*High-level diagram.*
+One full run with the real engine and Gemini, on a synthetic video made for the test:
 
-![Campaign list, demo data](images/today-desktop.png)
+| Input | Output | Time on a laptop | Peak engine memory | Gemini cost |
+|:---:|:---:|:---:|:---:|:---:|
+| 3 min 49 s | 3 clips, 1080 × 1920 | about 20 min | 2.1 GB | $0.0025 |
 
-<p>
-  <img src="images/today-mobile.png" alt="Campaign list on a phone, demo data" width="260">
-  <img src="images/review-mobile.png" alt="Review screen on a phone, demo data" width="260">
-</p>
+It exposed six faults that the automated tests had missed. All six are fixed.
 
-## Tech stack
+## Engineering
 
-Python 3.12, Streamlit, SQLite, Pydantic, Typer, Gemini API, Docker, pytest, mypy, Ruff.
+- **The AI has to show its source.** Every value read from a brief needs a quote, and a quote that is not in the text is rejected. An "ignore all instructions" line planted in a brief had no effect.
+- **No permission, no clip.** Footage is refused without a recorded reason why it may be used.
+- **A person stays in control.** The tool never logs in to a platform and never posts. AI spending has daily and monthly limits.
+- **Greek captions.** It picks a font that has Greek letters and sizes text so the longest word fits.
 
-## Hard problems
+## About
 
-**Trusting an AI to read a brief.** A wrong pay rate or a missed rule costs real work. Every value must come with a quote, and a quote that is not in the text is rejected. I confirm each field. In a test, a planted "ignore all instructions" line inside a brief was ignored.
-
-**Greek text in video.** The first real run drew Greek opening text as empty boxes, and captions ran off the screen. The tool now picks a font that has Greek letters and sizes captions so the longest word fits.
-
-## Testing and results
-
-292 automated tests pass. I also ran the full chain once with the real engine and Gemini, on synthetic videos made for the test. Nothing was published.
-
-| Measured in that run | Result |
-|---|---|
-| Input | 3 min 49 s of English speech |
-| Output | 3 vertical clips, 1080 × 1920, with captions |
-| Processing time on my laptop | about 20 minutes |
-| Peak memory of the engine | 2.1 GB |
-| Gemini cost reported by the engine | $0.0025 |
-
-The run exposed six faults that the tests had missed. All six were fixed.
-
-## Limitations and next steps
-
-- Clip quality has not been judged on real footage yet.
-- Reminders have not been tested with a real Telegram bot.
-- Processing is slow without a graphics card.
-- Next: a full run on a real video that I have permission to use.
-
-## Source code
-
-The source code is private. I can walk through it in an interview.
+Solo project, in progress: clip quality has not been judged on real footage yet. I defined the workflow, rules and limits; most of the code was written with AI coding agents under my direction. Source code is private; I am happy to walk through it in an interview.
 
 © 2026 Nektarios Ioannou. All rights reserved.
