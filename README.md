@@ -48,8 +48,33 @@ It exposed six faults that the automated tests had missed. All six are fixed.
 - **A person stays in control.** The tool never logs in to a platform and never posts. AI spending has daily and monthly limits.
 - **Greek captions.** It picks a font that has Greek letters and sizes text so the longest word fits.
 
+## How a campaign is ranked
+
+The first screen answers one question: which campaign deserves the next hour? The score is the expected income per hour of work, after everything that usually goes wrong:
+
+| It considers | Because |
+|---|---|
+| Pay rate, minimum views and payment cap | A high rate means little if most clips never reach the minimum |
+| Chance of approval | Rejected clips earn nothing |
+| How fast the budget is being used | The money can run out before a clip is paid |
+| Number of other creators | More competition for the same budget |
+| Facts missing from the brief | Unknown is treated as a risk, never as "no rule" |
+
+Campaigns for gambling, trading, crypto, adult or political content are blocked, as are those without permitted footage. The starting values are assumptions, and my own results replace them step by step. The score ranks; I choose.
+
+## A normal day
+
+1. **Scan.** Read new campaigns from one public list whose terms allow it, or paste a brief.
+2. **Confirm.** Check the rules the AI found, each next to the sentence it came from.
+3. **Cut.** Send permitted footage to the engine and collect the finished clips.
+4. **Review.** Accept or reject each clip, and add the advertising label with one click.
+5. **Check and post.** The caption is tested against the confirmed rules, then I post by hand.
+6. **Learn.** Results are recorded and improve the next ranking.
+
+Everything runs on one laptop with a local database and a daily backup.
+
 ## About
 
-Solo project, in progress: clip quality has not been judged on real footage yet. I defined the workflow, rules and limits; most of the code was written with AI coding agents under my direction. Source code is private; I am happy to walk through it in an interview.
+Solo project, in progress. In a first test on a real talk, I judged at least 3 of 6 clips good enough to use. I defined the workflow, rules and limits; most of the code was written with AI coding agents under my direction. Source code is private; I am happy to walk through it in an interview.
 
 © 2026 Nektarios Ioannou. All rights reserved.
